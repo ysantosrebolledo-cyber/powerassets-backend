@@ -17,9 +17,11 @@ app.use("/uploads", express.static(path.join(__dirname, "uploads")));
 const upload = multer({ dest: path.join(__dirname, "uploads") });
 
 const users = [
-  { id: 1, email: "admin@pa.cl", password: "1234", role: "admin", name: "Administrador PowerAssets" },
-  { id: 2, email: "supervisor@pa.cl", password: "1234", role: "supervisor", name: "Supervisor O&M" },
-  { id: 3, email: "tec@pa.cl", password: "1234", role: "tecnico", name: "Técnico Terreno" }
+  { id:1, email:"admin@pa.cl", password:"1234", role:"admin" },
+  { id:2, email:"tec@pa.cl", password:"1234", role:"tecnico" },
+  { id:3, email:"supervisor@pa.cl", password:"1234", role:"supervisor" },
+  { id:4, email:"super@pa.cl", password:"1234", role:"superuser" },
+  { id:5, email:"cliente@pa.cl", password:"1234", role:"cliente" }
 ];
 let parques = [{ id: 1, nombre: "PMGD Chinchorro", cliente: "Cliente Demo", ubicacion: "Arica", potencia: "9 MW" }];
 let activos = [
