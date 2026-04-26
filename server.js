@@ -17,11 +17,11 @@ app.use("/uploads", express.static(path.join(__dirname, "uploads")));
 const upload = multer({ dest: path.join(__dirname, "uploads") });
 
 const users = [
-  { id:1, email:"admin@pa.cl", password:"1234", role:"admin", name:"Administrador PowerAssets" },
-  { id:2, email:"tec@pa.cl", password:"1234", role:"tecnico", name:"Técnico O&M" },
-  { id:3, email:"supervisor@pa.cl", password:"1234", role:"supervisor", name:"Supervisor O&M" },
-  { id:4, email:"super@pa.cl", password:"1234", role:"superuser", name:"Superusuario PowerAssets" },
-  { id:5, email:"cliente@pa.cl", password:"1234", role:"cliente", name:"Cliente Demo" }
+  { id: 1, username: "admin", email: "admin@pa.cl", password: "1234", role: "admin", name: "Administrador PowerAssets" },
+  { id: 2, username: "supervisor", email: "supervisor@pa.cl", password: "1234", role: "supervisor", name: "Supervisor O&M" },
+  { id: 3, username: "tecnico", email: "tec@pa.cl", password: "1234", role: "tecnico", name: "Técnico Terreno" },
+  { id: 4, username: "super", email: "super@pa.cl", password: "1234", role: "superuser", name: "Superusuario PowerAssets" },
+  { id: 5, username: "cliente", email: "cliente@pa.cl", password: "1234", role: "cliente", name: "Cliente Demo" }
 ];
 let parques = [{ id: 1, nombre: "PMGD Chinchorro", cliente: "Cliente Demo", ubicacion: "Arica", potencia: "9 MW" }];
 let activos = [
@@ -40,7 +40,7 @@ function auth(req, res, next) {
 app.get("/", (req, res) => res.json({ ok: true, app: "PowerAssets CMMS Demo", port: PORT }));
 app.post("/login", (req, res) => {
   const { email, password } = req.body;
-  const user = users.find(u => u.email === email && u.password === password);
+  const user = users.find(u => (u.email === email || u.username === email) && u.password === password);
   if (!user) return res.status(401).json({ error: "Credenciales inválidas" });
   const { password: _, ...safeUser } = user;
   const token = jwt.sign(safeUser, SECRET, { expiresIn: "8h" });
