@@ -20,7 +20,7 @@ const users = [
   { id: 1, username: "admin", email: "admin@pa.cl", password: "1234", role: "admin", name: "Administrador PowerAssets" },
   { id: 2, username: "supervisor", email: "supervisor@pa.cl", password: "1234", role: "supervisor", name: "Supervisor O&M" },
   { id: 3, username: "tecnico", email: "tec@pa.cl", password: "1234", role: "tecnico", name: "Técnico Terreno" },
-  { id: 4, username: "super", email: "super@pa.cl", password: "1234", role: "superuser", name: "Superusuario PowerAssets" },
+  { id: 4, username: "super", email: "super@pak.cl", password: "12345", role: "superuser", name: "Superusuario PowerAssets" },
   { id: 5, username: "cliente", email: "cliente@pa.cl", password: "1234", role: "cliente", name: "Cliente Demo" }
 ];
 let parques = [{ id: 1, nombre: "PMGD Chinchorro", cliente: "Cliente Demo", ubicacion: "Arica", potencia: "9 MW" }];
